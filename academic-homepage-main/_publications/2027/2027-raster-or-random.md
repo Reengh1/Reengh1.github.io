@@ -3,7 +3,7 @@ title: "Raster or Random? Let the Data Decide"
 # The source specifies the venue year only; this date is used for year grouping.
 date: 2027-01-01 00:00:00 -0500
 selected: true
-pub: "Under review"
+pub: "ICLR 2027"
 abstract: >-
   The best generation order depends on the data’s dependency structure:
   autoregressive order performs better on language and ordinary LDS, while random
