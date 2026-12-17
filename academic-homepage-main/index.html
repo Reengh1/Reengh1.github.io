@@ -3,18 +3,35 @@ layout: default
 title: Home
 navbar_title: Home
 ---
-{% comment %}Home Layout 2: full-width profile followed by academic sections.{% endcomment %}
 {% include widgets/profile_card.html %}
-
-{% if site.data.display.homepage.show_education %}
-  {% include widgets/education_card.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_news and site.news.size > 0 %}
-  {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-{% endif %}
+<div class="home-overview">
+  <div class="text-profile-bio" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
+    <section aria-labelledby="about-heading">
+      <h2 class="section-title" id="about-heading">About Me</h2>
+      {{ site.data.profile.short_bio }}
+    </section>
+    {% if site.data.profile.research_bio %}
+    <section aria-labelledby="research-heading">
+      <h2 class="section-title" id="research-heading">Research</h2>
+      {{ site.data.profile.research_bio }}
+    </section>
+    {% endif %}
+    {% if site.data.profile.phd_search_message %}
+    <aside class="phd-callout" aria-label="Ph.D. opportunities">
+      <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+      <span>{{ site.data.profile.phd_search_message | escape }}</span>
+    </aside>
+    {% endif %}
+  </div>
+  {% if site.data.display.homepage.show_news and site.news.size > 0 %}
+    {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+  {% endif %}
+</div>
 
 {% if site.data.display.homepage.show_selected_publications %}
   {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-  {% include widgets/publication_card.html publications=pubs title='<i class="fas fa-star" aria-hidden="true"></i> Publications' %}
+  {% include widgets/publication_card.html publications=pubs %}
+{% endif %}
+{% if site.data.display.homepage.show_education %}
+  {% include widgets/education_card.html %}
 {% endif %}

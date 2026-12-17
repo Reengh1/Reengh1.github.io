@@ -25,6 +25,7 @@ short_bio: >-
     <strong><a href="https://hongtengxu.github.io/" target="_blank" rel="noopener">Prof. Hongteng Xu</a></strong>
     and <strong><a href="https://alkontar.engin.umich.edu/" target="_blank" rel="noopener">Prof. Raed Al Kontar</a></strong>.
   </p>
+research_bio: >-
   <p>
     My research focuses on <strong>generative and sequence modeling</strong>, guided by a central question:
     <strong>how do the dependencies and dynamics of data shape the way models learn, generate, and adapt?</strong>

@@ -9,15 +9,13 @@ abstract: >-
   enabling pretrained temporal point processes to adapt to unseen sequence contexts
   and distribution shifts.
 cover: /assets/images/covers/ga-tpp.png
-# The old site's # marker means equal contribution; this template uses *.
+author_conjunction: "and"
 authors:
-  - Qingmei Wang*
-  - GuangChen Li*
+  - Qingmei Wang†
+  - GuangChen Li†
   - Yitian Wang
   - Tianyu Huang
-  - Qianya Wang
-  - Xiaobo Qin
-  - Shulin Wang
-  - YangHua
+  - Xuemin Lin
+  - Junchi Yan
   - Hongteng Xu
 ---

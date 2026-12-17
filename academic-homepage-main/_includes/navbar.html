@@ -1,8 +1,15 @@
 <nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <a class="navbar-brand" href="{{ '/' | relative_url }}"><strong>{{site.data.profile.navbar_name}}</strong></a>
+        <a class="navbar-brand" href="{{ '/' | relative_url }}">
+            <svg aria-hidden="true" width="33" height="30" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M2 14 Q9 14 13 6 T23 8 T34 11" />
+                <path d="M2 19 Q9 19 13 11 T23 13 T34 16" />
+                <path d="M2 24 Q9 24 13 16 T23 18 T34 21" />
+            </svg>
+            <strong>{{site.data.profile.navbar_name}}</strong>
+        </a>
         <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> Menu
+            <i class="fas fa-bars" aria-hidden="true"></i> Menu
         </button>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">

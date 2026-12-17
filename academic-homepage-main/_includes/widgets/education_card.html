@@ -1,8 +1,7 @@
-<section class="card education-card border-0 shadow-sm bg-white mt-3" aria-labelledby="education-heading">
-  <div class="card-body p-4">
+<section class="education-card" aria-labelledby="education-heading" data-reveal>
     <div class="education-awards-layout {% if site.data.profile.awards.size > 0 %}has-awards{% endif %}">
       <div>
-        <h2 class="education-section-heading" id="education-heading">Education</h2>
+        <h2 class="section-title" id="education-heading">Education</h2>
         <ul class="list-unstyled mb-0 education-list">
           {% for item in site.data.profile.education %}
           <li class="education-entry">
@@ -23,7 +22,7 @@
       </div>
       {% if site.data.profile.awards.size > 0 %}
       <section class="awards-column" aria-labelledby="awards-heading">
-        <h2 class="education-section-heading" id="awards-heading">Awards</h2>
+        <h2 class="section-title" id="awards-heading">Awards</h2>
         <ul class="list-unstyled mb-0 awards-list">
           {% for item in site.data.profile.awards %}
           <li class="award-entry">
@@ -35,5 +34,4 @@
       </section>
       {% endif %}
     </div>
-  </div>
 </section>

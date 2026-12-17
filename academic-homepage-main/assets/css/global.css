@@ -43,10 +43,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 
-.text-profile-position {
-    font-weight: 400;
-}
-
 .profile-name-cn {
     font-family: "Homepage WenKai", "Kaiti SC", "KaiTi", serif;
     font-weight: 400;
@@ -64,13 +60,6 @@ h1, h2, h3, h4, h5, h6,
     -webkit-backdrop-filter: blur(16px);
 }
 
-.inline-badge {
-    height: 16px;
-    vertical-align: -10%;
-    margin-right: 2px;
-    line-break: unset;
-}
-
 .education-awards-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -80,13 +69,6 @@ h1, h2, h3, h4, h5, h6,
 .education-awards-layout.has-awards {
     grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
     column-gap: 2.5rem;
-}
-
-.education-section-heading {
-    margin: 0 0 1.25rem;
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.4;
 }
 
 .education-entry + .education-entry {
@@ -191,7 +173,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 @media (max-width: 575.98px) {
-    .education-card .card-body { padding: 1.5rem !important; }
     .education-date { margin-left: 0; }
     .education-degree-row { column-gap: .75rem; }
 }
@@ -208,15 +189,6 @@ h1, h2, h3, h4, h5, h6,
 
 .skip-link:focus {
     top: 1rem;
-}
-
-@media (max-width: 575.98px) {
-    .profile-card .card-body { padding: 1.5rem !important; }
-    .profile-card h1 { font-size: 1.7rem; }
-    .profile-card h1 small { display: block; font-size: .6em; margin-top: .3rem; }
-    .profile-card hr + .row a { display: inline-block; margin-bottom: .65rem; }
-    .news-card .my-1.d-flex { flex-wrap: wrap; }
-    .news-card .my-1.d-flex > .no-break { width: 100%; padding-left: 0 !important; margin-top: .25rem !important; }
 }
 
 .no-break {

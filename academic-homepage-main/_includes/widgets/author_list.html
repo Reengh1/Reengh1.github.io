@@ -1,19 +1,20 @@
 {%- assign authors = include.authors -%}
-{%- assign has_eq_contrib = false -%}
+{%- assign eq_mark = "†" -%}
+{%- assign has_equal = false -%}
 {%- assign has_corresponding = false -%}
 
 {%- for _key in authors -%}
     {%- assign last_char = _key | slice: -1, 1%}
     {%- assign last_2chars = _key | slice: -2, 2%}
-    {%- if last_2chars == "*#" or last_2chars == "#*" -%}
-        {%- assign key = _key | replace: "#*", "" | replace: "*#", "" -%}
-        {%- assign mark = "*<sup>#</sup>" -%}
-        {%- assign has_eq_contrib = true -%}
+    {%- if last_2chars == "*#" or last_2chars == "#*" or last_2chars == "†#" or last_2chars == "#†" -%}
+        {%- assign key = _key | split: last_2chars | first -%}
+        {%- assign mark = eq_mark | append: "<sup>#</sup>" -%}
+        {%- assign has_equal = true -%}
         {%- assign has_corresponding = true -%}
-    {%- elsif last_char == "*" -%}
-        {%- assign key = _key | split: "*" | first -%}
-        {%- assign mark = "*" -%}
-        {%- assign has_eq_contrib = true -%}
+    {%- elsif last_char == "*" or last_char == "†" -%}
+        {%- assign key = _key | split: last_char | first -%}
+        {%- assign mark = eq_mark -%}
+        {%- assign has_equal = true -%}
     {%- elsif last_char == "#" -%}
         {%- assign key = _key | split: "#" | first -%}
         {%- assign mark = '<sup>#</sup>' -%}
@@ -37,23 +38,24 @@
         {%- assign display_name = name | append: mark -%}
     {%- endif -%}
 
+    {%- unless forloop.first -%}
+        , {% if forloop.last and include.conjunction %}{{ include.conjunction }} {% endif -%}
+    {%- endunless -%}
     {%- if info['url'] -%}
-        <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
+        <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>
     {%- else -%}
-        <span class="text-body">
-            {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-        </span>
+        <span class="text-body">{{ display_name }}</span>
     {%- endif -%}
 
 {%- endfor -%}
 
-{%- if has_eq_contrib or has_corresponding %}
+{%- if has_equal or has_corresponding %}
 <mark>(
-    {%- if has_eq_contrib -%}
-        * <i> equal contribution</i>
+    {%- if has_equal -%}
+        {{ eq_mark }} <i>equal contribution</i>
     {%- endif -%}
     {%- if has_corresponding -%}
-        {%- if has_eq_contrib -%}, {% endif -%}
+        {%- if has_equal -%}, {% endif -%}
         <sup>#</sup> <i> corresponding author</i>
     {%- endif -%}
 )</mark>
